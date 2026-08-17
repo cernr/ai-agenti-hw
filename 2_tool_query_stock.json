@@ -1,0 +1,65 @@
+{
+  "name": "Sklad Asistent - Tool Query Stock",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "search",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "b1111111-1111-1111-1111-111111111111",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, name, price, quantity FROM products WHERE $1::text = '' OR name ILIKE '%' || $1 || '%';",
+        "options": {
+          "queryReplacement": "={{ [$json.search ?? ''] }}"
+        }
+      },
+      "id": "b2222222-2222-2222-2222-222222222222",
+      "name": "Postgres - Query Stock",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        -180,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_POSTGRES_CREDENTIAL_ID",
+          "name": "Sklad Postgres DB"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Postgres - Query Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instructionId": "sklad-asistent-tool-query-stock"
+  }
+}

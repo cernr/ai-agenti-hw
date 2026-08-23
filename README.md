@@ -92,5 +92,3 @@ docker compose down
 ## Poznámka o MCP
 Projekt používá clean tool-layer architekturu, která je kompatibilní s MCP přístupem. V reálném deploymentu lze stejné funkce exportovat do MCP serveru a agent pak pracuje se standardizovaným interface nástrojů místo framework-specific volání.
 
-## GitHub
-V tomto prostředí nebyl vytvořen externí GitHub repozitář, ale projekt je připraven k publikaci na GitHub.
